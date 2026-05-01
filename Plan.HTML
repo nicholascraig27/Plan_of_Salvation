@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Plan of Salvation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --parchment: #F9F4E8;
+  --parchment-dark: #EFE7CC;
+  --ink: #2A1F0E;
+  --ink-mid: #4A3820;
+  --ink-light: #7A6040;
+  --gold: #B8860B;
+  --gold-warm: #D4A017;
+  --gold-pale: #F5E6B0;
+  --rust: #8B3A1A;
+  --olive: #4A5C2A;
+  --sky-deep: #1A3A5C;
+  --sky-mid: #2E5A8A;
+  --sky-bright: #4A7FB5;
+  --celestial-blue: #1565C0;
+  --terrestrial-green: #2E7D32;
+  --telestial-brown: #6D4C41;
+  --darkness-color: #1A1A2E;
+  --spirit-violet: #4A235A;
+  --resurrection-teal: #00695C;
+  --millennium-amber: #E65100;
+  --radius: 14px;
+  --shadow-soft: 0 2px 16px rgba(42,31,14,0.12);
+  --shadow-med: 0 6px 32px rgba(42,31,14,0.2);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--parchment);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ---- PARCHMENT TEXTURE OVERLAY ---- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 1;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+/* ===== HEADER ===== */
+header {
+  text-align: center;
+  padding: 56px 20px 40px;
+  position: relative;
+}
+
+.header-ornament {
+  font-size: 13px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 300;
+  margin-bottom: 16px;
+  opacity: 0.85;
+}
+
+header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 6vw, 62px);
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.1;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+header h1 em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.header-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 20px auto;
+  max-width: 440px;
+}
+.header-rule::before, .header-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-warm));
+}
+.header-rule::after {
+  background: linear-gradient(90deg, var(--gold-warm), transparent);
+}
+.header-rule span {
+  color: var(--gold-warm);
+  font-size: 18px;
+}
+
+header p {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--ink-light);
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.8;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 17px;
+}
+
+/* ===== TIMELINE ===== */
+.timeline-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 18px;
+  opacity: 0.7;
+}
+
+.timeline-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 12px;
+}
+
+.timeline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  min-width: 900px;
+  padding: 8px 4px 16px;
+  position: relative;
+}
+
+/* connecting line behind all nodes */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 52px;
+  left: 60px;
+  right: 60px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--gold-warm) 0, var(--gold-warm) 8px, transparent 8px, transparent 16px);
+  opacity: 0.35;
+  z-index: 0;
+}
+
+.tl-node {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.tl-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 6px 4px 10px;
+  border-radius: 12px;
+  transition: transform 0.2s ease;
+  width: 100%;
+}
+
+.tl-btn:hover { transform: translateY(-4px); }
+.tl-btn:hover .tl-circle { box-shadow: 0 6px 24px rgba(184,134,11,0.35); }
+.tl-btn.active .tl-circle { box-shadow: 0 0 0 3px var(--parchment), 0 0 0 5px var(--gold-warm), 0 6px 20px rgba(184,134,11,0.4); }
+.tl-btn.active { transform: translateY(-5px); }
+
+.tl-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  border: 2px solid rgba(255,255,255,0.3);
+  transition: box-shadow 0.2s ease;
+  box-shadow: var(--shadow-soft);
+  flex-shrink: 0;
+}
+
+.tl-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.3;
+  letter-spacing: 0.3px;
+  max-width: 72px;
+}
+
+/* node colors */
+.n-pre    .tl-circle { background: linear-gradient(135deg, #4A2878, #6B3FA0); color: #EEE; }
+.n-pre    .tl-name   { color: #6B3FA0; }
+.n-veil   .tl-circle { background: linear-gradient(135deg, #1A4A7A, #2E6AAA); color: #EEE; }
+.n-veil   .tl-name   { color: #1A4A7A; }
+.n-mortal .tl-circle { background: linear-gradient(135deg, #5C3A1A, #8B5E2A); color: #FFF; }
+.n-mortal .tl-name   { color: #6B4220; }
+.n-death  .tl-circle { background: linear-gradient(135deg, #2E2E4A, #4A4A6A); color: #DDD; }
+.n-death  .tl-name   { color: #3A3A5A; }
+.n-spirit .tl-circle { background: linear-gradient(135deg, #3A1A50, #5A2E78); color: #EEE; }
+.n-spirit .tl-name   { color: #4A2060; }
+.n-second .tl-circle { background: linear-gradient(135deg, #8B3A00, #CC5500); color: #FFF; }
+.n-second .tl-name   { color: #8B3A00; }
+.n-mil    .tl-circle { background: linear-gradient(135deg, #5C4000, #A07020); color: #FFF; }
+.n-mil    .tl-name   { color: #7A5510; }
+.n-resur  .tl-circle { background: linear-gradient(135deg, #00695C, #00897B); color: #FFF; }
+.n-resur  .tl-name   { color: #00695C; }
+.n-judge  .tl-circle { background: linear-gradient(135deg, #5C4400, #B8860B); color: #FFF; }
+.n-judge  .tl-name   { color: #7A5800; }
+.n-glory  .tl-circle { background: linear-gradient(135deg, #0D47A1, #1976D2); color: #FFF; }
+.n-glory  .tl-name   { color: #0D47A1; }
+.n-dark   .tl-circle { background: linear-gradient(135deg, #111124, #1E1E3A); color: #AAA; }
+.n-dark   .tl-name   { color: #333355; }
+
+/* tl dividers */
+.tl-div {
+  flex-shrink: 0;
+  width: 18px;
+  padding-top: 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  color: var(--gold-warm);
+  font-size: 14px;
+  opacity: 0.5;
+  user-select: none;
+}
+
+/* ===== QUICK NAV ===== */
+.quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 20px 0 28px;
+}
+
+.qnav-btn {
+  font-family: 'Nunito', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--ink-mid);
+  background: var(--parchment-dark);
+  border: 1px solid rgba(184,134,11,0.2);
+  border-radius: 20px;
+  padding: 5px 13px;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.qnav-btn:hover { background: var(--gold-pale); border-color: var(--gold); color: var(--gold); }
+.qnav-btn.active { background: var(--gold); color: var(--parchment); border-color: var(--gold); }
+
+/* ===== PANEL ===== */
+.panel-wrap {
+  animation: fadeUp 0.3s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.panel {
+  background: white;
+  border-radius: 20px;
+  border: 1px solid rgba(184,134,11,0.18);
+  box-shadow: var(--shadow-med);
+  overflow: hidden;
+}
+
+.panel-hero {
+  padding: 32px 36px 24px;
+  border-bottom: 1px solid rgba(184,134,11,0.12);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+}
+
+.panel-hero-icon {
+  font-size: 48px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.panel-hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 3.5vw, 34px);
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.panel-hero-sub {
+  font-size: 13px;
+  color: var(--ink-light);
+  font-weight: 300;
+  margin-top: 5px;
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+}
+
+.panel-body {
+  padding: 28px 36px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 640px) {
+  .panel-body { grid-template-columns: 1fr; }
+  .panel-hero, .panel-body { padding: 22px 18px; }
+}
+
+.panel-text {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--ink-mid);
+  font-weight: 300;
+}
+
+.panel-text p + p { margin-top: 14px; }
+
+.panel-text strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.panel-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Key Points */
+.kp-block {
+  background: var(--parchment);
+  border-radius: 12px;
+  padding: 18px 20px;
+  border-left: 3px solid var(--gold-warm);
+}
+
+.kp-block h4 {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.kp-block ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+.kp-block li {
+  font-size: 13px;
+  color: var(--ink-mid);
+  line-height: 1.6;
+  padding-left: 16px;
+  position: relative;
+  font-weight: 400;
+}
+
+.kp-block li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--gold-warm);
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+/* Scripture */
+.scripture-block {
+  background: var(--parchment-dark);
+  border-radius: 12px;
+  padding: 18px 20px;
+  border: 1px solid rgba(184,134,11,0.15);
+}
+
+.scripture-block + .scripture-block { margin-top: 0; }
+
+.scripture-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.scripture-ref {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 7px;
+}
+
+.scripture-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-mid);
+  font-style: italic;
+}
+
+/* ===== KINGDOMS SECTION ===== */
+.kingdoms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 0 36px 28px;
+}
+
+@media (max-width: 640px) {
+  .kingdoms-grid { grid-template-columns: 1fr; padding: 0 18px 20px; }
+}
+
+.kingdom-card {
+  border-radius: 14px;
+  padding: 22px 18px;
+  border: 1px solid rgba(0,0,0,0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.kingdom-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  border-radius: 14px 14px 0 0;
+}
+
+.k-celestial { background: #EBF3FC; }
+.k-celestial::before { background: linear-gradient(90deg, #1565C0, #42A5F5); }
+.k-celestial h3 { color: #0D47A1; }
+
+.k-terrestrial { background: #EEF6EF; }
+.k-terrestrial::before { background: linear-gradient(90deg, #2E7D32, #66BB6A); }
+.k-terrestrial h3 { color: #1B5E20; }
+
+.k-telestial { background: #F9F2EC; }
+.k-telestial::before { background: linear-gradient(90deg, #6D4C41, #BCAAA4); }
+.k-telestial h3 { color: #4E342E; }
+
+.kingdom-icon { font-size: 28px; margin-bottom: 10px; display: block; }
+.kingdom-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.kingdom-card p {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-mid);
+  font-weight: 300;
+}
+.kingdom-card .k-scripture {
+  margin-top: 10px;
+  font-size: 11.5px;
+  font-style: italic;
+  color: var(--ink-light);
+  font-family: 'Cormorant Garamond', serif;
+  border-top: 1px solid rgba(0,0,0,0.07);
+  padding-top: 8px;
+}
+
+/* ===== RESURRECTION SECTION ===== */
+.resurrection-stages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 0 36px 28px;
+}
+
+@media (max-width: 640px) {
+  .resurrection-stages { grid-template-columns: 1fr; padding: 0 18px 20px; }
+}
+
+.res-card {
+  border-radius: 14px;
+  padding: 20px 18px;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: #F0FAF8;
+  border-left: 4px solid var(--resurrection-teal);
+}
+
+.res-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #00695C;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.res-card p { font-size: 13px; line-height: 1.7; color: var(--ink-mid); font-weight: 300; }
+.res-card .res-who { font-size: 11px; font-weight: 600; color: #00897B; letter-spacing: 0.5px; margin-bottom: 6px; text-transform: uppercase; }
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  margin-top: 60px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(184,134,11,0.2);
+}
+
+.footer-ornament {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  color: var(--ink-light);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+footer p {
+  font-size: 12px;
+  color: var(--ink-light);
+  font-weight: 300;
+  opacity: 0.7;
+  line-height: 1.8;
+}
+
+/* ===== HINT ===== */
+.hint {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-light);
+  opacity: 0.55;
+  letter-spacing: 0.5px;
+  margin: 8px 0 20px;
+  font-weight: 300;
+}
+
+/* Sub-section heading inside panel */
+.subsection-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 0 36px 14px;
+  border-bottom: 1px solid rgba(184,134,11,0.12);
+  margin-bottom: 20px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="header-ornament">The Church of Jesus Christ of Latter-day Saints</div>
+    <h1>The Plan of <em>Salvation</em></h1>
+    <div class="header-rule"><span>✦</span></div>
+    <p>"God's eternal plan for His children — before, during, and after this mortal life."</p>
+  </header>
+
+  <!-- Timeline -->
+  <div class="timeline-label">Tap any stage to explore</div>
+  <div class="timeline-scroll">
+    <div class="timeline">
+
+      <div class="tl-node n-pre">
+        <button class="tl-btn" onclick="show('premortal')" id="btn-premortal" aria-label="Pre-mortal Life">
+          <div class="tl-circle">✨</div>
+          <div class="tl-name">Pre-mortal Life</div>
+        </button>
+      </div>
+      <div class="tl-div">›</div>
+
+      <div class="tl-node n-veil">
+        <button class="tl-btn" onclick="show('veil')" id="btn-veil" aria-label="The Veil">
+          <div class="tl-circle">🌫</div>
+          <div class="tl-name">The Veil</div>
+        </button>
+      </div>
+      <div class="tl-div">›</div>
+
+      <div class="tl-node n-mortal">
+        <button class="tl-btn" onclick="show('mortal')" id="btn-mortal" aria-label="Mortal Life">
+          <div class="tl-circle">🌍</div>
+          <div class="tl-name">Mortal Life</div>
+        </button>
+      </div>
+      <div class="tl-div">›</div>
+
+      <div class="tl-node n-death">
+        <button class="tl-btn" onclick="show('death')" id="btn-death" aria-label="Physical Death">
+          <div class="tl-circle">🕊</div>
+          <div class="tl-name">Physical Death</div>
+        </button>
+      </div>
+      <div class="tl-div">›</div>
+
+      <div class="tl-node n-spirit">
+        <button class="tl-btn" onclick="show('spiritworld')" id="btn-spiritworld" aria-label="Spirit World">
+          <div class="tl-circle">👁</div>
+          <div class="tl-name">Spirit World</div>
+        </button>
+      </div>
+      <div class="tl-div">›</div>
+
+      <div class="tl-node n-second">
+        <button class="tl-btn" onclick="show('secondcoming')" id="btn-secondcoming" aria-label="Second Coming">
+          <div class="tl-circle">☁</div>
+          <div class="tl-name">Second Coming</div>
+        </button>
+      </div>
+      <div class="tl-div">›</div>
+
+      <div class="tl-node n-mil">
+        <button class="tl-btn" onclick="show('millennium')" id="btn-millennium" aria-label="The Millennium">
+          <div class="tl-circle">🌿</div>
+          <div class="tl-name">The Millennium</div>
+        </button>
+      </div>
+      <div class="tl-div">›</div>
+
+      <div class="tl-node n-resur">
+        <button class="tl-btn" onclick="show('resurrection')" id="btn-resurrection" aria-label="Resurrection">
+          <div class="tl-circle">☀</div>
+          <div class="tl-name">Resurrection</div>
+        </button>
+      </div>
+      <div class="tl-div">›</div>
+
+      <div class="tl-node n-judge">
+        <button class="tl-btn" onclick="show('judgment')" id="btn-judgment" aria-label="Final Judgment">
+          <div class="tl-circle">⚖</div>
+          <div class="tl-name">Final Judgment</div>
+        </button>
+      </div>
+      <div class="tl-div">›</div>
+
+      <div class="tl-node n-glory">
+        <button class="tl-btn" onclick="show('kingdoms')" id="btn-kingdoms" aria-label="Kingdoms of Glory">
+          <div class="tl-circle">⭐</div>
+          <div class="tl-name">Kingdoms of Glory</div>
+        </button>
+      </div>
+      <div class="tl-div">›</div>
+
+      <div class="tl-node n-dark">
+        <button class="tl-btn" onclick="show('darkness')" id="btn-darkness" aria-label="Outer Darkness">
+          <div class="tl-circle">🌑</div>
+          <div class="tl-name">Outer Darkness</div>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="hint">Select any stage above, or use the quick links below</div>
+
+  <!-- Quick Nav -->
+  <div class="quick-nav">
+    <button class="qnav-btn" onclick="show('premortal')">Pre-mortal Life</button>
+    <button class="qnav-btn" onclick="show('veil')">The Veil</button>
+    <button class="qnav-btn" onclick="show('mortal')">Mortal Life</button>
+    <button class="qnav-btn" onclick="show('death')">Physical Death</button>
+    <button class="qnav-btn" onclick="show('spiritworld')">Spirit World</button>
+    <button class="qnav-btn" onclick="show('secondcoming')">Second Coming</button>
+    <button class="qnav-btn" onclick="show('millennium')">The Millennium</button>
+    <button class="qnav-btn" onclick="show('resurrection')">Resurrection</button>
+    <button class="qnav-btn" onclick="show('judgment')">Final Judgment</button>
+    <button class="qnav-btn" onclick="show('kingdoms')">Kingdoms of Glory</button>
+    <button class="qnav-btn" onclick="show('darkness')">Outer Darkness</button>
+  </div>
+
+  <!-- Panel container -->
+  <div id="panel-container"></div>
+
+  <footer>
+    <div class="footer-ornament">"Eternal life, God's greatest gift, is to know Thee."</div>
+    <p>Based on the teachings of The Church of Jesus Christ of Latter-day Saints</p>
+    <p>Key scriptures: D&C 76 · D&C 138 · Abraham 3 · Alma 40–41 · 1 Corinthians 15 · 2 Nephi 9 · Revelation 20</p>
+  </footer>
+</div>
+
+<script>
+const data = {
+  premortal: {
+    icon: '✨',
+    title: 'Pre-mortal Life',
+    sub: 'Also known as the first estate — life as spirit children of our Heavenly Father',
+    text: `<p>Before we were born on earth, each of us existed as a spirit child of Heavenly Father. We had personalities, agency, and the capacity to grow and learn. This period — called the pre-mortal existence or "first estate" — was a preparation for the far greater experience of mortality.</p>
+<p>In the Council in Heaven, Heavenly Father presented His plan — the Plan of Salvation — for our eternal progression. Two plans were offered: Christ offered to be our Savior and honor our agency, while Lucifer proposed to force everyone back to God, taking away our freedom. One-third of the hosts of heaven followed Lucifer and were cast out, forfeiting their mortal body forever. Those who chose God's plan were permitted to come to earth.</p>
+<p>We were not equal in the pre-mortal world. <strong>Noble and great ones</strong> were foreordained to specific callings — prophets, leaders, and servants chosen for their faithfulness before birth. Our foreordination is not compulsion, but a calling we are invited to fulfill through our own righteous choices in mortality.</p>`,
+    points: [
+      'We are literal spirit sons and daughters of Heavenly Father',
+      'We had agency, identity, and could learn and progress',
+      'A war in heaven was fought over agency and the plan',
+      'Satan and his followers were cast out and denied mortal bodies',
+      'Many noble and great ones were foreordained to earthly missions',
+      'We shouted for joy at the prospect of coming to earth (Job 38:7)'
+    ],
+    scriptures: [
+      { ref: 'Abraham 3:22–23', text: 'Now the Lord had shown unto me, Abraham, the intelligences...before the world was; and among all these there were many of the noble and great ones.' },
+      { ref: 'Jeremiah 1:5', text: 'Before I formed thee in the belly I knew thee; and before thou camest forth out of the womb I sanctified thee, and I ordained thee a prophet unto the nations.' }
+    ]
+  },
+  veil: {
+    icon: '🌫',
+    title: 'The Veil of Forgetfulness',
+    sub: 'The merciful boundary that makes faith — and true growth — possible',
+    text: `<p>When we are born into mortality, a veil is drawn over our memory. We do not remember our pre-mortal life, our relationship with Heavenly Father, or the covenants we made before coming to earth. Far from being a flaw in the plan, the veil is one of its most essential and merciful elements.</p>
+<p>Without the veil, faith would be unnecessary. We would simply remember what we already knew. The veil creates the conditions for genuine moral agency: we must seek God, not because we cannot doubt Him, but because we choose to know Him. This is the very essence of the probationary test.</p>
+<p>The Holy Ghost can pierce the veil — bringing peace, light, and spiritual memory that reconnects us to eternal truths. Temple worship, scripture study, prayer, and righteous living can thin the veil for us. Some people retain a deep spiritual sensitivity that may reflect their pre-mortal devotion. At the Resurrection, the veil will be lifted and we will remember all.</p>`,
+    points: [
+      'The veil is a necessary design — not a punishment or flaw',
+      'Without it, faith and genuine agency would be impossible',
+      'The Holy Ghost can pierce the veil and restore spiritual awareness',
+      'Sacred ordinances (especially temple) connect us across the veil',
+      'The veil separates but does not sever our relationship with God',
+      'At resurrection, we will remember all things perfectly'
+    ],
+    scriptures: [
+      { ref: 'Ether 12:6', text: 'And now, I, Moroni, would speak somewhat concerning these things; I would show unto the world that faith is things which are hoped for and not seen.' },
+      { ref: '2 Nephi 2:25', text: 'Adam fell that men might be; and men are, that they might have joy.' }
+    ]
+  },
+  mortal: {
+    icon: '🌍',
+    title: 'Mortal Life',
+    sub: 'Our probationary state — the time to prepare to meet God',
+    text: `<p>Mortal life is the heart of the Plan of Salvation. We receive a physical body — a divine gift so significant that even resurrected, glorified beings retain their physical form forever. The body is not a prison for the spirit; it is a sacred part of who we are, and reuniting spirit and body in resurrection brings a <strong>fullness of joy</strong>.</p>
+<p>Because of the Fall of Adam and Eve, we experience opposition: sin, sorrow, sickness, and physical death. This opposition is not a mistake — it is essential to growth. We cannot know joy without sorrow, nor light without darkness. The Fall made mortality and the Atonement necessary, and both are part of God's plan from the beginning.</p>
+<p>The Atonement of Jesus Christ overcomes all consequences of the Fall. Through faith in Christ, repentance, baptism, receiving the Holy Ghost, and enduring faithfully — and through sacred covenants made in temples — we can be cleansed, sanctified, and prepared to return to God's presence. This life is our window to make and keep those covenants.</p>`,
+    points: [
+      'We receive a physical body — eternal and sacred',
+      'The Fall was foreknown and is part of the plan',
+      'Opposition in all things is necessary for growth and agency',
+      'The Atonement of Christ overcomes sin, sorrow, and death',
+      'Ordinances and covenants are required for exaltation',
+      'The family, sealed by priesthood authority, is eternal'
+    ],
+    scriptures: [
+      { ref: 'Alma 34:32', text: 'For behold, this life is the time for men to prepare to meet God; yea, behold the day of this life is the day for men to perform their labors.' },
+      { ref: '2 Nephi 2:27', text: 'Wherefore, men are free...to choose liberty and eternal life, through the great Mediator of all men, or to choose captivity and death.' }
+    ]
+  },
+  death: {
+    icon: '🪦',
+    title: 'Physical Death',
+    sub: 'The separation of body and spirit — a door, not an ending',
+    text: `<p>Physical death is the separation of the spirit from the mortal body. Because of the Fall of Adam, all who are born will die. But because of Christ's Resurrection, this separation is temporary for every person who has ever lived. Death is not an ending — it is a transition into the next phase of eternal existence.</p>
+<p>Our spirit retains everything about us: memory, personality, desires, knowledge, and relationships. We do not become different people after death. Those who have cultivated Christlike character will find that it is magnified; those who have cultivated selfishness or wickedness will find that too. Death does not transform us — it reveals us.</p>
+<p>The Church teaches the importance of <strong>work for the dead</strong> — performing vicarious ordinances in holy temples for those who did not receive the gospel in mortality. This is why genealogy and temple service are so central: every child of God deserves the opportunity to accept or reject saving ordinances, whether in this life or the next.</p>`,
+    points: [
+      'Death is the separation of spirit and body — not the end of existence',
+      'Our identity, memory, and character continue fully after death',
+      'All will be resurrected through Christ — death is temporary',
+      'Temple work gives those who never heard the gospel a chance',
+      'Families sealed by priesthood authority are not separated by death',
+      'Death does not change who we are — it reveals who we became'
+    ],
+    scriptures: [
+      { ref: 'Alma 40:11–12', text: 'The spirits of all men, as soon as they are departed from this mortal body...are taken home to that God who gave them life.' },
+      { ref: '1 Corinthians 15:22', text: 'For as in Adam all die, even so in Christ shall all be made alive.' }
+    ]
+  },
+  spiritworld: {
+    icon: '👻',
+    title: 'The Spirit World',
+    sub: 'An intermediate realm — where spirits learn, serve, and await resurrection',
+    text: `<p>After physical death, all spirits enter the Spirit World — an intermediate state between death and resurrection. The Spirit World is not a vague, undefined realm. It is a place of activity, learning, service, and preparation. It is organized into two conditions: <strong>Paradise</strong> and <strong>Spirit Prison</strong>.</p>
+<p><strong>Paradise</strong> is a state of peace, rest, and joy for the righteous — those who accepted and lived the gospel of Jesus Christ in mortality. It is not a place of idle waiting. Spirits in Paradise serve as missionaries to those in Spirit Prison, fulfilling a great work on behalf of those who never had the chance to hear the gospel.</p>
+<p><strong>Spirit Prison</strong> (also called "the world of spirits") is where those who did not accept or receive the gospel await the opportunity to do so. It is not a place of eternal torment, but of learning and choice. The gospel is taught there; the ordinances performed vicariously in temples become available to them. Those who accept can be transferred to Paradise and eventually receive a kingdom of glory.</p>`,
+    points: [
+      'Paradise: rest, joy, and missionary service for the faithful',
+      'Spirit Prison: a place of learning and gospel opportunity',
+      'Christ visited the spirit world after His death (1 Peter 3:18–20)',
+      'The gospel is preached to all who never had the chance to hear it',
+      'Temple ordinances open the gate from Spirit Prison to Paradise',
+      'The Spirit World is nearby — perhaps overlapping our world'
+    ],
+    scriptures: [
+      { ref: '1 Peter 3:18–20', text: 'Christ...being put to death in the flesh, but quickened by the Spirit: by which also he went and preached unto the spirits in prison.' },
+      { ref: 'D&C 138:29–30', text: 'The faithful elders...had gone forth to minister to the spirits in prison who had not heard the gospel of repentance.' }
+    ]
+  },
+  secondcoming: {
+    icon: '❤️‍🔥',
+    title: 'The Second Coming of Christ',
+    sub: 'The glorious return of Jesus Christ to reign on earth',
+    text: `<p>The Second Coming of Jesus Christ is one of the most anticipated events in all of scripture. Unlike His mortal birth in a stable, Christ will come in power and great glory — every eye will see Him, and the wicked will not be able to endure His presence. His coming initiates a dramatic transformation of the earth and the beginning of the Millennium.</p>
+<p>Before His coming, the earth will be "ripened in iniquity" and the gospel will have been preached to every nation as a warning and invitation. Signs will precede the event: great upheavals in nature, wars and rumors of wars, and the gathering of Israel. The Church teaches that the precise timing is unknown — even the angels do not know — but faithful Saints prepare as if it could happen at any time.</p>
+<p>At the Second Coming, <strong>the First Resurrection resumes</strong>: righteous spirits from the Spirit World who have not yet been resurrected will receive their glorified bodies. The living righteous will be "quickened" — caught up to meet Christ. The wicked who are alive will be destroyed by the glory of His presence. The earth is cleansed and renewed, and Christ's millennial reign begins.</p>`,
+    points: [
+      'Christ returns in power, glory, and majesty — all will see Him',
+      'The righteous dead are resurrected (First Resurrection resumes)',
+      'The living righteous are caught up and transformed',
+      'The wicked living are destroyed by His glory',
+      'The earth is cleansed and prepared for the Millennium',
+      'No one knows the exact day or hour — faithful Saints always prepare'
+    ],
+    scriptures: [
+      { ref: 'D&C 45:44', text: 'And then they shall look for me, and, behold, I will come; and they shall see me in the clouds of heaven, clothed with power and great glory.' },
+      { ref: 'Matthew 24:36', text: 'But of that day and hour knoweth no man, no, not the angels of heaven, but my Father only.' }
+    ]
+  },
+  millennium: {
+    icon: '🌿',
+    title: 'The Millennium',
+    sub: 'A thousand years of peace, righteousness, and continuing work',
+    text: `<p>The Millennium is a literal thousand-year period following Christ's Second Coming, during which He will reign personally upon the earth. Satan will be bound — not by force, but because the hearts of the people will be so righteous that he will have no power over them. The earth will be terrestrial in glory during this time, renewed and paradisiacal.</p>
+<p>Life during the Millennium will be different from what we know. People will not die as we understand death — they will be "changed in the twinkling of an eye" when they reach old age, passing directly from mortality to a resurrected state. There will be no sorrow, disease, or war. Children will grow up in righteousness. People of all faiths will live together in peace, though the gospel of Jesus Christ will eventually be known by all.</p>
+<p>Critically, <strong>the work of salvation will continue throughout the Millennium</strong>. Vast numbers of people have lived and died without the gospel and without the opportunity for saving ordinances. Temple work — baptism for the dead, endowments, sealings — will be one of the primary labors of the millennial period. Faithful members who have passed on will assist in this work from the other side of the veil. At the end of the Millennium, Satan is loosed briefly, then defeated forever, and the Final Judgment occurs.</p>`,
+    points: [
+      'Christ reigns personally on earth for 1,000 years',
+      'Satan is bound — no power to tempt the righteous',
+      'The earth is renewed to a terrestrial, paradisiacal state',
+      'Death as we know it is replaced by an instantaneous translation',
+      'Temple and genealogy work continues for billions who never had the gospel',
+      'At the Millennium\'s end: Satan is loosed, defeated, then the Final Judgment'
+    ],
+    scriptures: [
+      { ref: 'Revelation 20:1–3', text: 'And he laid hold on the dragon, that old serpent, which is the Devil, and Satan, and bound him a thousand years...that he should deceive the nations no more.' },
+      { ref: 'D&C 101:28–29', text: 'In that day an infant shall not die until he is old; and his life shall be as the age of a tree; and when he dies he shall not sleep, but shall be changed in the twinkling of an eye.' }
+    ]
+  },
+  resurrection: {
+    icon: '🕆',
+    title: 'The Resurrection',
+    sub: 'The permanent, glorious reuniting of body and spirit for all people',
+    text: `<p>The Resurrection is among the most certain and joyful doctrines of the Restoration. Through the power of Jesus Christ — who was the first to be resurrected — every person who has ever lived will be resurrected. This is an unconditional gift to all mankind. Body and spirit are reunited perfectly, permanently, and forever. There is no second death after resurrection.</p>
+<p>The resurrected body is real, tangible, and perfected — no longer subject to pain, disease, aging, or death. The Prophet Joseph Smith taught that spirit and body reunited receive a <strong>fullness of joy</strong> that a disembodied spirit alone cannot attain. The resurrection is not a metaphor; Christ showed His wounds to His disciples and ate fish with them after His resurrection.</p>
+<p>Not all resurrections happen at the same time. Scripture teaches distinct resurrections based on righteousness and timing within God's plan.</p>`,
+    points: [
+      'Every person will be resurrected — an unconditional gift of Christ',
+      'Body and spirit reunited permanently — no more separation ever',
+      'The resurrected body is tangible, perfected, and immortal',
+      'Spirit + body = fullness of joy (D&C 93:33)',
+      'Four distinct resurrections occur at different times',
+      'The type of resurrected body corresponds to the kingdom inherited'
+    ],
+    scriptures: [
+      { ref: 'D&C 93:33–34', text: 'For man is spirit. The elements are eternal, and spirit and element, inseparably connected, receive a fulness of joy.' },
+      { ref: 'Alma 11:43–44', text: 'The spirit and the body shall be reunited again in its perfect form...and even there shall not so much as a hair of their heads be lost.' }
+    ],
+    resStages: true
+  },
+  judgment: {
+    icon: '⚖️',
+    title: 'The Final Judgment',
+    sub: 'Every soul judged perfectly — in justice and in mercy — by Christ',
+    text: `<p>After the Millennium and the final battle with Satan, every soul who has ever lived will stand before Jesus Christ to be judged. This judgment is the culmination of all of history — the moment when every life is weighed, every heart examined, and every person assigned to a state of eternal existence that perfectly matches who they have become.</p>
+<p>The judgment is both <strong>perfectly just</strong> and <strong>perfectly merciful</strong>. God knows every circumstance of our lives — every hardship we faced, every advantage or disadvantage we had, every sincere effort we made and every time we chose wrongly. No one is judged more harshly than they deserve, and through the Atonement, the faithful receive far more grace than they earned.</p>
+<p>The judgment takes into account our works, the desires of our hearts, our acceptance of the Atonement, the covenants and ordinances we received (or that were performed vicariously), and the light and knowledge we had access to. In the end, each person will inherit a kingdom of glory — or Outer Darkness — that reflects not only what they did, but fundamentally <em>who they chose to become</em>.</p>`,
+    points: [
+      'Christ is our Judge, Advocate, and Mediator before the Father',
+      'The judgment is based on works, desires, covenants, and the Atonement',
+      'Every circumstance of our lives is known and weighed perfectly',
+      'Books are opened — including the Book of Life and records of works',
+      'Each person inherits a kingdom that reflects who they truly are',
+      'The judgment is final — no more probationary time'
+    ],
+    scriptures: [
+      { ref: 'Revelation 20:12', text: 'And I saw the dead, small and great, stand before God; and the books were opened...and the dead were judged out of those things which were written in the books.' },
+      { ref: 'Alma 41:3', text: 'And it is requisite with the justice of God that men should be judged according to their works; and if their works were good in this life, and the desires of their hearts were good, that they should also, at the last day, be restored unto that which is good.' }
+    ]
+  },
+  kingdoms: {
+    icon: '✨',
+    title: 'Kingdoms of Glory',
+    sub: 'Three eternal states of joy and light prepared for God\'s children',
+    text: `<p>In a remarkable vision recorded in Doctrine and Covenants 76, Joseph Smith and Sidney Rigdon saw the three kingdoms of glory prepared for the vast majority of God's children. Paul had glimpsed this doctrine: "There is one glory of the sun, and another of the moon, and another of the stars." These three kingdoms correspond to three levels of light, truth, and covenant accepted in mortality.</p>
+<p>It is essential to understand: <strong>even the lowest kingdom of glory is beyond our ability to describe in mortal language</strong>. Joseph Smith declared that if we could glimpse the Telestial Kingdom, we would take our lives to get there. These are not punishments — they are states of eternal joy. They are, however, different levels of closeness to God and participation in His work.</p>
+<p>No unclean thing can dwell in God's presence, but the Atonement of Christ purifies those who receive it. Those who receive the fullness of the gospel, keep their covenants, and are sanctified by the Spirit will inherit the Celestial Kingdom and dwell with the Father and the Son eternally.</p>`,
+    points: [
+      'Three kingdoms: Celestial (sun), Terrestrial (moon), Telestial (stars)',
+      'Even the lowest glory surpasses anything in mortal experience',
+      'Each kingdom reflects the light and covenants a person accepted',
+      'Celestial marriage sealing is required for the highest Celestial degree',
+      'Resurrected bodies correspond to the kingdom — degrees of glory and tangibility',
+      'Temple ordinances and vicarious work provide access to all three kingdoms'
+    ],
+    scriptures: [
+      { ref: '1 Corinthians 15:41', text: 'There is one glory of the sun, and another glory of the moon, and another glory of the stars: for one star differeth from another star in glory.' },
+      { ref: 'D&C 76:70', text: 'These are they whose bodies are celestial, whose glory is that of the sun, even the glory of God, the highest of all, whose glory the sun of the firmament is written of as being typical.' }
+    ],
+    showKingdoms: true
+  },
+  darkness: {
+    icon: '⚫',
+    title: 'Outer Darkness',
+    sub: 'Reserved for the sons of perdition — those who deny Christ after a perfect witness',
+    text: `<p>Outer Darkness is the only state that falls entirely outside the mercy of Christ's Atonement. It is not the destination of the wicked in general — the vast majority of God's children, even the very wicked, will inherit one of the three kingdoms of glory. Outer Darkness is reserved specifically for <strong>the sons of perdition</strong>: Satan, his angels who rebelled in the pre-mortal existence, and a small number of mortals who qualify by a very specific and rare standard.</p>
+<p>To become a son of perdition in mortality requires: receiving a perfect, undeniable witness of God through the Holy Ghost — not just ordinary testimony, but a sure knowledge — and then choosing to utterly, knowingly, and completely deny and fight against Christ. This is sometimes called "sinning against the Holy Ghost." It requires a depth of knowledge and a willful, deliberate rebellion that is extremely rare.</p>
+<p>Church leaders have repeatedly counseled that we should not speculate about who among us may be in this category. Elder Bruce R. McConkie wrote that outside of the devil and his angels, "how many mortals will be so damned, we do not know." The mercy of God is vast; the bar for perdition is extraordinarily high. Most people who worry about whether they have committed this sin have not.</p>`,
+    points: [
+      'Reserved for Satan, his angels, and a tiny number of mortals',
+      'Requires a perfect, sure witness of Christ — then complete rejection',
+      'The vast majority of people will NOT be assigned here',
+      'Those here are the only ones not redeemed by the Atonement',
+      'Even terrible wickedness usually still qualifies for a kingdom of glory',
+      'Church leaders caution strongly against speculating about who is here'
+    ],
+    scriptures: [
+      { ref: 'D&C 76:31–32', text: 'Those who deny the Holy Spirit after having received it, and having denied the Only Begotten Son of the Father, having crucified him unto themselves and put him to an open shame.' },
+      { ref: 'D&C 76:44–46', text: 'These are they who are cast into outer darkness...the only ones who shall not be redeemed...concerning whom I say that it had been better for them never to have been born.' }
+    ]
+  }
+};
+
+let current = null;
+
+function show(key) {
+  current = key;
+  const d = data[key];
+
+  // Update timeline buttons
+  document.querySelectorAll('.tl-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById('btn-' + key);
+  if (btn) btn.classList.add('active');
+
+  // Update quick nav
+  document.querySelectorAll('.qnav-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.toLowerCase().replace(/\s+/g,'').includes(key.replace(/\s+/g,'')));
+  });
+  // manual match for tricky ones
+  document.querySelectorAll('.qnav-btn').forEach(b => {
+    const map = { premortal:'Pre-mortal', veil:'Veil', mortal:'Mortal Life', death:'Physical Death', spiritworld:'Spirit World', secondcoming:'Second Coming', millennium:'Millennium', resurrection:'Resurrection', judgment:'Final Judgment', kingdoms:'Kingdoms', darkness:'Outer Darkness' };
+    b.classList.remove('active');
+    if (b.textContent.includes(map[key])) b.classList.add('active');
+  });
+
+  // Scriptures HTML
+  const scriHtml = (d.scriptures || []).map(s => `
+    <div class="scripture-block">
+      <div class="scripture-label">Scripture</div>
+      <div class="scripture-ref">${s.ref}</div>
+      <div class="scripture-text">"${s.text}"</div>
+    </div>
+  `).join('');
+
+  // Key points
+  const kpHtml = `
+    <div class="kp-block">
+      <h4>Key Points</h4>
+      <ul>${(d.points || []).map(p => `<li>${p}</li>`).join('')}</ul>
+    </div>
+  `;
+
+  // Kingdoms extra section
+  const kingdomsHtml = d.showKingdoms ? `
+    <div class="subsection-title">The Three Degrees of Glory</div>
+    <div class="kingdoms-grid">
+      <div class="kingdom-card k-celestial">
+        <span class="kingdom-icon">☀️</span>
+        <h3>Celestial Kingdom</h3>
+        <p>The highest kingdom, where Heavenly Father and Jesus Christ dwell. For those who accepted the fullness of the gospel, received all necessary ordinances, kept their covenants, and were sanctified by the Atonement. The highest degree requires an eternal marriage sealed by priesthood authority.</p>
+        <div class="k-scripture">"These are they who shall dwell in the presence of God and his Christ forever and ever." — D&C 76:62</div>
+      </div>
+      <div class="kingdom-card k-terrestrial">
+        <span class="kingdom-icon">🌙</span>
+        <h3>Terrestrial Kingdom</h3>
+        <p>A state of glory surpassing mortal comprehension. For those who were honorable in life but rejected the fullness of the gospel, were not valiant in their testimony, or accepted the gospel in the Spirit World after having rejected it in mortality. They receive the presence of Christ but not the Father.</p>
+        <div class="k-scripture">"These are they who receive of the presence of the Son, but not of the fulness of the Father." — D&C 76:77</div>
+      </div>
+      <div class="kingdom-card k-telestial">
+        <span class="kingdom-icon">💫</span>
+        <h3>Telestial Kingdom</h3>
+        <p>Still a state of glory — Paul compared it to the light of stars. For those who rejected the gospel and lived wickedly. They suffer for their own sins in the Spirit World through the Millennium, then are resurrected and receive the ministry of the Holy Ghost but not the presence of the Son or the Father.</p>
+        <div class="k-scripture">"These are they who receive not the gospel of Christ, neither the testimony of Jesus." — D&C 76:82</div>
+      </div>
+    </div>
+  ` : '';
+
+  // Resurrection stages extra section
+  const resHtml = d.resStages ? `
+    <div class="subsection-title">The Four Stages of Resurrection</div>
+    <div class="resurrection-stages">
+      <div class="res-card">
+        <h3>🌅 First Resurrection — Morning</h3>
+        <div class="res-who">Who: The most exalted — Celestial</div>
+        <p>Christ was the first to be resurrected, initiating this phase. At or shortly after His Second Coming, the righteous dead who were prepared for the Celestial Kingdom are resurrected in glorified, celestial bodies. These are the "just" — those who accepted and lived the fullness of the gospel.</p>
+      </div>
+      <div class="res-card">
+        <h3>🌤 First Resurrection — Afternoon</h3>
+        <div class="res-who">Who: The honorable — Terrestrial</div>
+        <p>Also occurring around the Second Coming, those who qualify for the Terrestrial Kingdom are resurrected. They lived honorable lives but were not fully valiant in their testimony or did not receive the fullness of the gospel in mortality. Their resurrected bodies are terrestrial in glory.</p>
+      </div>
+      <div class="res-card">
+        <h3>🌙 Second Resurrection — Just Before Final Judgment</h3>
+        <div class="res-who">Who: The wicked — Telestial</div>
+        <p>At the end of the Millennium, after Satan is loosed and defeated, the rest of the dead are resurrected. These are those who spent the Millennium in Spirit Prison, eventually accepting the gospel and being cleansed. They receive telestial bodies and ultimately inherit the Telestial Kingdom.</p>
+      </div>
+      <div class="res-card">
+        <h3>🌑 Resurrection of the Unjust</h3>
+        <div class="res-who">Who: Sons of perdition</div>
+        <p>The sons of perdition are also resurrected — but they receive no kingdom of glory. Their resurrected bodies exist in a state outside God's light. This is sometimes called the "second death" — not physical death, but being cut off from God's presence and glory eternally.</p>
+      </div>
+    </div>
+  ` : '';
+
+  const html = `
+    <div class="panel-wrap">
+      <div class="panel">
+        <div class="panel-hero">
+          <div class="panel-hero-icon">${d.icon}</div>
+          <div>
+            <div class="panel-hero-title">${d.title}</div>
+            <div class="panel-hero-sub">${d.sub}</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="panel-text">${d.text}</div>
+          <div class="panel-aside">${kpHtml}${scriHtml}</div>
+        </div>
+        ${kingdomsHtml}
+        ${resHtml}
+      </div>
+    </div>
+  `;
+
+  const container = document.getElementById('panel-container');
+  container.innerHTML = html;
+  container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// Keyboard support
+document.querySelectorAll('.tl-btn').forEach(btn => {
+  btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') btn.click(); });
+});
+</script>
+</body>
+</html>
